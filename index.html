@@ -71,7 +71,7 @@ function searchMatch(s,q){
 }
 function render(){
  const q=$('q').value.trim().toLowerCase(),p=$('player').value,sc=$('screen').value,r=$('res').value;
- const out=skins.filter(s=>searchMatch(s,q)&&playerMatch(s,p)&&(!sc||(sc==='Set'?s.screen.includes('Set'):(s.screen.includes(sc)&&!s.screen.includes('Set'))))&&(!r||s.res.includes(r)));
+ const out=skins.filter(s=>searchMatch(s,q)&&playerMatch(s,p)&&(!sc||s.screen.includes(sc))&&(!r||s.res.includes(r)));
  if(q){
   const nt=norm(q.replace(/\s+/g,''));
   const score=s=>{
