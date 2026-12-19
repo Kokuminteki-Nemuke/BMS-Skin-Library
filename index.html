@@ -29,8 +29,8 @@ async function loadSkins(){
   if(!res.ok)throw new Error(res.status);
   const text=await res.text();
   skins=text.trim().split('\n').filter(line=>line.includes(' | ')).map(line=>{
-   const [name,player,res,screen,url]=line.split(' | ');
-   return {name,player:player.split('+'),res:res.split(','),screen:screen.split(','),url};
+   const [name,player,res,screen,url,note]=line.split(' | ');
+   return {name,player:player.split('+'),res:res.split(','),screen:screen.split(','),url,note:note||''};
   });
   render();
  }catch(e){
@@ -85,7 +85,7 @@ function render(){
   out.sort((a,b)=>score(a)-score(b));
  }
  $('count').textContent=out.length+'件 / 全'+skins.length+'件';
- $('list').innerHTML=out.length?out.map(s=>`<article class="card"><h2><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></h2><div class="tags">${tagChips(s)}</div><div class="domain">${domainOf(s.url)}</div></article>`).join(''):'<p class="empty">条件に合うスキンがありません。</p>';
+ $('list').innerHTML=out.length?out.map(s=>`<article class="card"><h2><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></h2><div class="tags">${tagChips(s)}</div><div class="domain">${domainOf(s.url)}</div>${s.note?`<div class="domain">${s.note}</div>`:``}</article>`).join(''):'<p class="empty">条件に合うスキンがありません。</p>';
  document.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{
   const kind=b.dataset.kind,value=b.dataset.value;
   if(kind==='player')$('player').value=value;
