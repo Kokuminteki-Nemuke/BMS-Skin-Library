@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMS Skin Library</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--card:#1b1f27;--text:#eef1f6;--muted:#9aa4b2;--line:#303746;--accent:#6cb2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 16px 64px}h1{font-size:28px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+.controls{display:grid;grid-template-columns:2fr auto 1fr 1fr 1fr;gap:10px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}#searchBtn{padding:11px 18px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#0b1220;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+#count{color:var(--muted);margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.card h2{font-size:19px;margin:0 0 8px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:13px;line-height:1.6}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{border:1px solid var(--line);background:#242a36;color:#cfe2ff;border-radius:999px;padding:4px 9px;font-size:12px;cursor:pointer}.tag:hover{border-color:var(--accent)}.tag.player{color:#ffd9a0}.tag.res{color:#a8e6b0}.tag.screen{color:#cfe2ff}.domain{color:var(--muted);font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.empty{color:var(--muted);padding:32px 0}
+@media(max-width:760px){.controls{grid-template-columns:1fr auto;position:static}.controls input{font-size:16px}.controls select{grid-column:span 1}}
+</style></head><body><main>
+<h1>BMS Skin Library</h1><p class="sub">LR2 / OpenLR2 / beatoraja / BMZplayer 向けスキンの配布リンクをまとめたサイトです。プレイヤー・解像度・各種スキンで絞り込んで、気になるスキンの配布先へそのまま移動できます。消えてしまった配布ページにつきましては、Internet Archiveや代替配布先で復旧できたもののみを掲載しています。</p><p class="sub">リンクは2026年12月19日に確認済みです。配布物の権利は各作者に帰属します。</p><p class="sub">スキンのリンク先が落ちていたり、新しいスキンが見つかった場合は<a href="https://x.com/himazinbm" target="_blank" rel="noopener">こちら</a>に連絡をください。</p>
+<form class="controls" id="controls">
+<input id="q" type="search" placeholder="スキン名・タグで検索" enterkeyhint="search">
+<button id="searchBtn" type="submit">検索</button>
+<select id="player"><option value="">プレイヤー：すべて</option><option value="LR2">LR2(ALL)</option><option value="LR2SD">LR2(SD)</option><option value="LR2HD">LR2(HD)</option><option value="LR2FHD">LR2(FHD)</option><option>OpenLR2</option><option>Beatoraja</option><option>BMZplayer</option></select>
+<select id="screen"><option value="">スキン：すべて</option><option>Select</option><option>Decide</option><option>Play</option><option>Result</option><option>Set</option></select>
+<select id="res"><option value="">解像度：すべて</option><option>SD</option><option>HD</option><option>FHD</option><option>WQHD</option><option>4K</option></select>
+</form><div id="count">読み込み中…</div><section id="list" class="grid"></section>
+<script>
+let skins=[];
+async function loadSkins(){
+ try{
+  const res=await fetch('skins.txt',{cache:'no-cache'});
+  if(!res.ok)throw new Error(res.status);
+  const text=await res.text();
+  skins=text.trim().split('\n').filter(line=>line.includes(' | ')).map(line=>{
+   const [name,player,res,screen,url]=line.split(' | ');
+   return {name,player:player.split('+'),res:res.split(','),screen:screen.split(','),url};
+  });
+  render();
+ }catch(e){
+  document.getElementById('count').textContent='データベース（skins.txt）を読み込めませんでした。';
+ }
+}
+const $=id=>document.getElementById(id);
+function playerMatch(s,p){
+ if(!p)return true;
+ const lr2=s.player.includes('LR2');
+ if(p==='LR2SD')return lr2&&s.res.includes('SD');
+ if(p==='LR2HD')return lr2&&s.res.includes('HD');
+ if(p==='LR2FHD')return lr2&&s.res.includes('FHD');
+ if(p==='LR2')return lr2;
+ if(p==='OpenLR2')return s.player.includes('OpenLR2');
+ if(p==='Beatoraja')return s.player.includes('beatoraja');
+ if(p==='BMZplayer')return s.player.includes('BMZplayer');
+ return true;
+}
+function tagChips(s){
+ const chip=(kind,label,value)=>`<button class="tag ${kind}" data-kind="${kind}" data-value="${value}" title="この条件で絞り込む">${label}</button>`;
+ return [
+  ...s.player.map(v=>chip('player',v,v==='LR2'?'LR2':v==='beatoraja'?'Beatoraja':v)),
+  ...s.res.map(v=>chip('res',v,v)),
+  ...s.screen.map(v=>chip('screen',v,v)),
+ ].join('');
+}
+function domainOf(url){try{return new URL(url).hostname}catch(e){return ''}}
+function norm(str){return str.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]/g,'')}
+function searchMatch(s,q){
+ if(!q)return true;
+ const name=norm(s.name);
+ const tags=[...s.player,...s.res,...s.screen].map(v=>v.toLowerCase());
+ return q.split(/\s+/).filter(Boolean).every(token=>{
+  const nt=norm(token);
+  return (nt&&name.includes(nt))||tags.some(tag=>tag===token||tag.startsWith(token));
+ });
+}
+function render(){
+ const q=$('q').value.trim().toLowerCase(),p=$('player').value,sc=$('screen').value,r=$('res').value;
+ const out=skins.filter(s=>searchMatch(s,q)&&playerMatch(s,p)&&(!sc||(sc==='Set'?s.screen.includes('Set'):(s.screen.includes(sc)&&!s.screen.includes('Set'))))&&(!r||s.res.includes(r)));
+ if(q){
+  const nt=norm(q.replace(/\s+/g,''));
+  const score=s=>{
+   const name=norm(s.name);
+   if(name===nt)return 0;
+   if(name.startsWith(nt))return 1;
+   if(s.name.toLowerCase().split(/[^a-z0-9]+/).some(seg=>seg.startsWith(q)))return 2;
+   if(name.includes(nt))return 3;
+   return 4;
+  };
+  out.sort((a,b)=>score(a)-score(b));
+ }
+ $('count').textContent=out.length+'件 / 全'+skins.length+'件';
+ $('list').innerHTML=out.length?out.map(s=>`<article class="card"><h2><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></h2><div class="tags">${tagChips(s)}</div><div class="domain">${domainOf(s.url)}</div></article>`).join(''):'<p class="empty">条件に合うスキンがありません。</p>';
+ document.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{
+  const kind=b.dataset.kind,value=b.dataset.value;
+  if(kind==='player')$('player').value=value;
+  else if(kind==='res')$('res').value=value;
+  else $('screen').value=value;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+ });
+}
+['q','player','screen','res'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);$(id).addEventListener('keyup',render);});$('q').addEventListener('compositionend',render);$('controls').addEventListener('submit',e=>{e.preventDefault();render();$('q').blur()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();render()}});loadSkins();
+</script></main></body></html>
