@@ -9,6 +9,7 @@ SocialSkin | beatoraja | FHD | Select,Decide,Play,Result,Set | https://toriblog-
 DarkTheme | beatoraja | FHD | Select | https://github.com/Shimi9999/DarkTheme
 FLATS | beatoraja | FHD | Select | https://fezikedifficulty.futene.net/skin.html
 m-select | beatoraja | FHD | Select | https://drive.google.com/drive/u/0/folders/1ugqMTKVnSIlYY8VT8F615DzbvqNfJDak
+m-select-play | beatoraja | FHD | Play | https://drive.google.com/drive/u/0/folders/1ugqMTKVnSIlYY8VT8F615DzbvqNfJDak
 MILLIONDOLLAR(仮) | beatoraja | FHD | Decide | https://masaki-zakki.blog.jp/archives/7515056.html
 DotPop | beatoraja | HD,FHD,WQHD,4K | Play | https://twitter.com/Azuruff/status/1311461871308869632
 Duplex | beatoraja | FHD | Play | https://isocosa.neocities.org/bms_skins.html
