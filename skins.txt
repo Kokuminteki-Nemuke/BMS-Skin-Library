@@ -40,7 +40,7 @@ RED BELT | LR2 | SD | Play,Set | https://right-stick.sub.jp/rb.html
 Ric_CompleteMix | LR2 | HD | Select,Decide,Play,Result,Set | https://twitter.com/Aoi_psy/status/959101868914847744
 Seraphic | LR2 | SD | Select,Decide,Result,Set | http://nights714.blog36.fc2.com
 spaaaarking!! | LR2 | SD | Select,Decide,Play,Result,Set | https://m1spark20beta.sakura.ne.jp/
-W-mix(WMIX_HD) | LR2 | HD | Select,Decide,Play,Result,Set | https://t.co/DXf3BGA9Zb
+W-mix(WMIX_HD) | LR2 | HD | Select,Decide,Play,Result,Set | https://wispworks-web.vercel.app/
 c_line | LR2 | SD | Select | https://right-stick.sub.jp/link/
 Cardinal | LR2 | SD | Select | https://right-stick.sub.jp/link/
 e_crew | LR2 | SD | Select | https://right-stick.sub.jp/link/
