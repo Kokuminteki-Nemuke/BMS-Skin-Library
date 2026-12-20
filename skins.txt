@@ -46,10 +46,10 @@ Cardinal | LR2 | SD | Select | https://right-stick.sub.jp/link/
 e_crew | LR2 | SD | Select | https://right-stick.sub.jp/link/
 PM-Style Select | LR2 | SD | Select | https://www.axfc.net/u/3771187
 月改2.1 | LR2 | SD | Select,Decide | https://www.nicovideo.jp/watch/sm9442704
-DECIDE SIMPLE FM | LR2 | SD | Decide | https://www.nicovideo.jp/watch/sm24944730
+DECIDE SIMPLE FM | LR2 | SD | Decide | https://www.nicovideo.jp/watch/sm24944730 | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
 PM-Style Decide | LR2 | SD | Decide | https://www.axfc.net/u/3771188
 3B-BEAT BREAK BOOTH | LR2 | SD | Play | https://www.nicovideo.jp/watch/sm22965052
-ACSkin For 24inch Monitor | LR2 | SD | Play | https://jackth1341.wixsite.com/evillr2skin
+ACSkin For 24inch Monitor | LR2 | SD | Play | https://jackth1341.wixsite.com/evillr2skin | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
 BLUESKY2 | LR2 | SD | Play | https://blueskymelody.com/bmsskin.html
 Bluewhite_v2 | LR2 | HD | Play | https://youtu.be/aAv00xzXQ-k
 Blue white v2(Circle) | LR2 | HD | Play | https://youtu.be/aAv00xzXQ-k
@@ -73,7 +73,7 @@ O2Jam Style(HD) | LR2 | HD | Play | https://youtu.be/aAv00xzXQ-k
 OVER ACTiVE DX 3 | LR2 | SD | Play | https://overactive.nobody.jp/bms_skin/dx3/index.html
 OVER ACTiVE DX 3 (ver2.00+cb6) | LR2 | SD | Play | https://web.archive.org/web/20190212201540/http://www.geocities.jp/cbrk803832/lr2_skin.html#OA_DX_03
 OVER ACTiVE DX 3 TL EDITION | LR2 | SD | Play | https://ux.getuploader.com/EViL_bms/download/16 | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
-OVER ACTiVE DX 3 WMF EDITION | LR2 | SD | Play | https://www.nicovideo.jp/watch/sm20479336
+OVER ACTiVE DX 3 WMF EDITION | LR2 | SD | Play | https://www.nicovideo.jp/watch/sm20479336 | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
 REMI-S+(REMI-S imo) | LR2 | SD | Play | http://mukurou.cocolog-nifty.com/blog/2011/10/remi-s-20cb.html
 REMI-S DP | LR2 | SD | Play | http://syaq.blog.fc2.com/
 REMI-S (hachimi) | LR2 | SD,HD,FHD | Play | https://x.com/sou__bm/status/1781979613901848596
@@ -85,7 +85,7 @@ WMII(OpenLR2版) | LR2+OpenLR2 | FHD | Play | https://wispworks-web.vercel.app/
 MIST-DX Course Result | LR2 | SD | Result | https://web.archive.org/web/20190922101913/https://misty.orz.hm/mdx_course.html
 PM-Style Result | LR2 | SD | Result | https://www.axfc.net/u/3771186
 PM-Style Course Result | LR2 | SD | Result | https://www.axfc.net/u/3771189
-RESULT SIMPLE FM | LR2 | SD | Result | https://www.nicovideo.jp/watch/sm23679106
+RESULT SIMPLE FM | LR2 | SD | Result | https://www.nicovideo.jp/watch/sm23679106 | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
 spd result | LR2 | SD | Result | https://wispworks-web.vercel.app/
 simple-play-bmz | beatoraja+BMZplayer | FHD | Play | https://note.com/motikoseru/n/n74a8c5b4d500
 Girlish Cafe for BMZ | BMZplayer | FHD | Play | https://github.com/peace-hosi/Girlish_Cafe_for_BMZ
