@@ -4,7 +4,7 @@
 <style>
 :root{color-scheme:dark;--bg:#111318;--card:#1b1f27;--text:#eef1f6;--muted:#9aa4b2;--line:#303746;--accent:#6cb2ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:auto;padding:24px 16px 64px}h1{font-size:28px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+main{max-width:1100px;margin:auto;padding:24px 16px 64px}.langbar{text-align:right;margin-bottom:8px}.langbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}.langbtn:hover{border-color:var(--accent)}h1{font-size:28px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
 .controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}
 #count{color:var(--muted);margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -14,7 +14,8 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.empty{color:var(--muted);padding:32px 0}
 @media(max-width:760px){.controls{grid-template-columns:1fr 1fr;position:static}.controls input{grid-column:1/-1;font-size:16px}}
 </style></head><body><main>
-<h1>BMS Skin Library</h1><p class="sub">LR2 / OpenLR2 / beatoraja / BMZplayer 向けスキンの配布リンクをまとめたサイトです。プレイヤー・解像度・各種スキンで絞り込んで、気になるスキンの配布先へそのまま移動できます。消えてしまった配布ページにつきましては、Internet Archiveや代替配布先で復旧できたもののみを掲載しています。</p><p class="sub">リンクは2026年12月19日に確認済みです。配布物の権利は各作者に帰属します。</p><p class="sub">スキンのリンク先が落ちていたり、新しいスキンが見つかった場合は<a href="https://x.com/himazinbm" target="_blank" rel="noopener">こちら</a>に連絡をください。</p>
+<div class="langbar"><button class="langbtn" id="langBtn" type="button">EN</button></div>
+<h1>BMS Skin Library</h1><p class="sub" id="sub1">LR2 / OpenLR2 / beatoraja / BMZplayer 向けスキンの配布リンクをまとめたサイトです。プレイヤー・解像度・各種スキンで絞り込んで、気になるスキンの配布先へそのまま移動できます。消えてしまった配布ページにつきましては、Internet Archiveや代替配布先で復旧できたもののみを掲載しています。</p><p class="sub" id="sub2">リンクは2026年12月19日に確認済みです。配布物の権利は各作者に帰属します。</p><p class="sub" id="sub3">スキンのリンク先が落ちていたり、新しいスキンが見つかった場合は<a href="https://x.com/himazinbm" target="_blank" rel="noopener">こちら</a>に連絡をください。</p>
 <form class="controls" id="controls">
 <input id="q" type="search" placeholder="スキン名・タグで検索" enterkeyhint="search">
 <select id="player"><option value="">プレイヤー：すべて</option><option value="LR2">LR2(ALL)</option><option value="LR2SD">LR2(SD)</option><option value="LR2HD">LR2(HD)</option><option value="LR2FHD">LR2(FHD)</option><option>OpenLR2</option><option>Beatoraja</option><option>BMZplayer</option></select>
@@ -85,7 +86,7 @@ function render(){
   out.sort((a,b)=>score(a)-score(b));
  }
  $('count').textContent=out.length+'件 / 全'+skins.length+'件';
- $('list').innerHTML=out.length?out.map(s=>`<article class="card"><h2><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></h2><div class="tags">${tagChips(s)}</div><div class="domain">${domainOf(s.url)}</div>${s.note?`<div class="note">${s.note}</div>`:``}</article>`).join(''):'<p class="empty">条件に合うスキンがありません。</p>';
+ $('list').innerHTML=out.length?out.map(s=>`<article class="card"><h2><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></h2><div class="tags">${tagChips(s)}</div><div class="domain">${domainOf(s.url)}</div>${s.note?`<div class="note">${noteText(s.note)}</div>`:``}</article>`).join(''):'<p class="empty">条件に合うスキンがありません。</p>';
  document.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{
   const kind=b.dataset.kind,value=b.dataset.value;
   if(kind==='player')$('player').value=value;
@@ -94,5 +95,39 @@ function render(){
   render();window.scrollTo({top:0,behavior:'smooth'});
  });
 }
-['q','player','screen','res'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);$(id).addEventListener('keyup',render);});$('q').addEventListener('compositionend',render);$('controls').addEventListener('submit',e=>{e.preventDefault();render();$('q').blur()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();render()}});loadSkins();
+['q','player','screen','res'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);$(id).addEventListener('keyup',render);});$('q').addEventListener('compositionend',render);$('controls').addEventListener('submit',e=>{e.preventDefault();render();$('q').blur()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();render()}});
+const I18N={
+ ja:{
+  sub1:'LR2 / OpenLR2 / beatoraja / BMZplayer 向けスキンの配布リンクをまとめたサイトです。プレイヤー・解像度・各種スキンで絞り込んで、気になるスキンの配布先へそのまま移動できます。消えてしまった配布ページにつきましては、Internet Archiveや代替配布先で復旧できたもののみを掲載しています。',
+  sub2:'リンクは2026年12月19日に確認済みです。配布物の権利は各作者に帰属します。',
+  sub3:'スキンのリンク先が落ちていたり、新しいスキンが見つかった場合は<a href="https://x.com/himazinbm" target="_blank" rel="noopener">こちら</a>に連絡をください。',
+  btn:'EN'
+ },
+ en:{
+  sub1:'A collection of download links for LR2 / OpenLR2 / beatoraja / BMZplayer skins. Filter by player, resolution, and skin type, then jump straight to each skin\'s distribution page. Distribution pages that have disappeared are listed only where they could be recovered via the Internet Archive or an alternative source.',
+  sub2:'Links were checked on December 19, 2026. All rights to the distributed works belong to their respective authors.',
+  sub3:'If a skin link is dead, or you know of a skin that is not listed, please contact me <a href="https://x.com/himazinbm" target="_blank" rel="noopener">here</a>.',
+  btn:'JP'
+ }
+};
+let lang=localStorage.getItem('bsl-lang')||'ja';
+function noteText(note){
+ if(lang==='en'&&note.includes('getuploader')){
+  return 'Note: getuploader, where this skin is hosted, is scheduled to shut down on January 20, 2027.';
+ }
+ return note;
+}
+function applyLang(){
+ const t=I18N[lang];
+ $('sub1').innerHTML=t.sub1;$('sub2').innerHTML=t.sub2;$('sub3').innerHTML=t.sub3;
+ $('langBtn').textContent=t.btn;
+ document.documentElement.lang=lang;
+ render();
+}
+$('langBtn').addEventListener('click',()=>{
+ lang=(lang==='ja'?'en':'ja');
+ localStorage.setItem('bsl-lang',lang);
+ applyLang();
+});
+loadSkins().then(applyLang);
 </script></main></body></html>
