@@ -10,7 +10,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-ra
 #count{color:var(--muted);margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.card h2{font-size:19px;margin:0 0 8px;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:13px;line-height:1.6}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{border:1px solid var(--line);background:#242a36;color:#cfe2ff;border-radius:999px;padding:4px 9px;font-size:12px;cursor:pointer}.tag:hover{border-color:var(--accent)}.tag.player{color:#ffd9a0}.tag.res{color:#a8e6b0}.tag.screen{color:#cfe2ff}.domain{color:var(--muted);font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+.tag{border:1px solid var(--line);background:#242a36;color:#cfe2ff;border-radius:999px;padding:4px 9px;font-size:12px;cursor:pointer}.tag:hover{border-color:var(--accent)}.tag.player{color:#ffd9a0}.tag.res{color:#a8e6b0}.tag.screen{color:#cfe2ff}.domain{color:var(--muted);font-size:12px;margin-top:10px;overflow-wrap:anywhere}.note{color:#ffd54d;font-size:12px;margin-top:6px;overflow-wrap:anywhere}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.empty{color:var(--muted);padding:32px 0}
 @media(max-width:760px){.controls{grid-template-columns:1fr 1fr;position:static}.controls input{grid-column:1/-1;font-size:16px}}
 </style></head><body><main>
@@ -85,7 +85,7 @@ function render(){
   out.sort((a,b)=>score(a)-score(b));
  }
  $('count').textContent=out.length+'件 / 全'+skins.length+'件';
- $('list').innerHTML=out.length?out.map(s=>`<article class="card"><h2><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></h2><div class="tags">${tagChips(s)}</div><div class="domain">${domainOf(s.url)}</div>${s.note?`<div class="domain">${s.note}</div>`:``}</article>`).join(''):'<p class="empty">条件に合うスキンがありません。</p>';
+ $('list').innerHTML=out.length?out.map(s=>`<article class="card"><h2><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></h2><div class="tags">${tagChips(s)}</div><div class="domain">${domainOf(s.url)}</div>${s.note?`<div class="note">${s.note}</div>`:``}</article>`).join(''):'<p class="empty">条件に合うスキンがありません。</p>';
  document.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{
   const kind=b.dataset.kind,value=b.dataset.value;
   if(kind==='player')$('player').value=value;
