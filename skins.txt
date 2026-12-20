@@ -55,7 +55,7 @@ Bluewhite_v2 | LR2 | HD | Play | https://youtu.be/aAv00xzXQ-k
 Blue white v2(Circle) | LR2 | HD | Play | https://youtu.be/aAv00xzXQ-k
 BpmDisplaySkin | LR2 | SD | Play | https://www.kasacontent.com/musicgame/lr2/lr2skin/498/
 CLASSIC | LR2 | SD | Play | https://analogmania.blog35.fc2.com/blog-entry-174.html
-DRFlat | LR2 | SD | Play | https://riolab.seesaa.net/article/441812327.html
+DRFlat | LR2 | SD | Play | https://riolab.seesaa.net/article/441812327.html | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
 fivemania purpleMIX | LR2 | SD | Play | https://web.archive.org/web/20190329112132/http://www.geocities.jp/cbrk803832/lr2_skin.html#OA_5MANIA_P
 fivemania THE REBIRTH | LR2 | SD | Play | https://overactive.nobody.jp/bms_skin/fivemania_tr/index.html
 Girlish Cafe | LR2 | SD | Play | https://web.archive.org/web/20240302100618/http://yukisite.com/johnny/others/butu/girlish_cafe_20140510.zip
@@ -72,7 +72,7 @@ LUXURY Simple Skin | LR2 | HD | Play | https://youtu.be/aAv00xzXQ-k
 O2Jam Style(HD) | LR2 | HD | Play | https://youtu.be/aAv00xzXQ-k
 OVER ACTiVE DX 3 | LR2 | SD | Play | https://overactive.nobody.jp/bms_skin/dx3/index.html
 OVER ACTiVE DX 3 (ver2.00+cb6) | LR2 | SD | Play | https://web.archive.org/web/20190212201540/http://www.geocities.jp/cbrk803832/lr2_skin.html#OA_DX_03
-OVER ACTiVE DX 3 TL EDITION | LR2 | SD | Play | https://ux.getuploader.com/EViL_bms/download/16
+OVER ACTiVE DX 3 TL EDITION | LR2 | SD | Play | https://ux.getuploader.com/EViL_bms/download/16 | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
 OVER ACTiVE DX 3 WMF EDITION | LR2 | SD | Play | https://www.nicovideo.jp/watch/sm20479336
 REMI-S+(REMI-S imo) | LR2 | SD | Play | http://mukurou.cocolog-nifty.com/blog/2011/10/remi-s-20cb.html
 REMI-S DP | LR2 | SD | Play | http://syaq.blog.fc2.com/
