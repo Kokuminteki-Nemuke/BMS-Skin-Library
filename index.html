@@ -15,7 +15,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.em
 @media(max-width:760px){.controls{grid-template-columns:1fr 1fr;position:static}.controls input{grid-column:1/-1;font-size:16px}}
 </style></head><body><main>
 <div class="langbar"><button class="langbtn" id="langBtn" type="button">EN</button></div>
-<h1>BMS Skin Library</h1><p class="sub" id="sub1">LR2 / OpenLR2 / beatoraja / BMZplayer 向けスキンの配布リンクをまとめたサイトです。プレイヤー・解像度・各種スキンで絞り込んで、気になるスキンの配布先へそのまま移動できます。消えてしまった配布ページにつきましては、Internet Archiveや代替配布先で復旧できたもののみを掲載しています。</p><p class="sub" id="sub2">リンクは2026年12月19日に確認済みです。配布物の権利は各作者に帰属します。</p><p class="sub" id="sub3">スキンのリンク先が落ちていたり、新しいスキンが見つかった場合は<a href="https://x.com/himazinbm" target="_blank" rel="noopener">こちら</a>に連絡をください。</p>
+<h1>BMS Skin Library</h1><p class="sub" id="sub0">対応プレイヤーについて：BMZplayerは掲載スキン全てに対応しています。beatorajaはbeatoraja向けスキンのみ対応です。LR2はスキンの解像度により対応が分かれます（SD/HD/FHD）。</p><p class="sub" id="sub1">LR2 / OpenLR2 / beatoraja / BMZplayer 向けスキンの配布リンクをまとめたサイトです。プレイヤー・解像度・各種スキンで絞り込んで、気になるスキンの配布先へそのまま移動できます。消えてしまった配布ページにつきましては、Internet Archiveや代替配布先で復旧できたもののみを掲載しています。</p><p class="sub" id="sub2">リンクは2026年12月19日に確認済みです。配布物の権利は各作者に帰属します。</p><p class="sub" id="sub3">スキンのリンク先が落ちていたり、新しいスキンが見つかった場合は<a href="https://x.com/himazinbm" target="_blank" rel="noopener">こちら</a>に連絡をください。</p>
 <form class="controls" id="controls">
 <input id="q" type="search" placeholder="スキン名・タグで検索" enterkeyhint="search">
 <select id="player"><option value="">プレイヤー：すべて</option><option value="LR2">LR2(ALL)</option><option value="LR2SD">LR2(SD)</option><option value="LR2HD">LR2(HD)</option><option value="LR2FHD">LR2(FHD)</option><option>OpenLR2</option><option>Beatoraja</option><option>BMZplayer</option></select>
@@ -98,12 +98,14 @@ function render(){
 ['q','player','screen','res'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);$(id).addEventListener('keyup',render);});$('q').addEventListener('compositionend',render);$('controls').addEventListener('submit',e=>{e.preventDefault();render();$('q').blur()});$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();render()}});
 const I18N={
  ja:{
+  sub0:'対応プレイヤーについて：BMZplayerは掲載スキン全てに対応しています。beatorajaはbeatoraja向けスキンのみ対応です。LR2はスキンの解像度により対応が分かれます（SD/HD/FHD）。',
   sub1:'LR2 / OpenLR2 / beatoraja / BMZplayer 向けスキンの配布リンクをまとめたサイトです。プレイヤー・解像度・各種スキンで絞り込んで、気になるスキンの配布先へそのまま移動できます。消えてしまった配布ページにつきましては、Internet Archiveや代替配布先で復旧できたもののみを掲載しています。',
   sub2:'リンクは2026年12月19日に確認済みです。配布物の権利は各作者に帰属します。',
   sub3:'スキンのリンク先が落ちていたり、新しいスキンが見つかった場合は<a href="https://x.com/himazinbm" target="_blank" rel="noopener">こちら</a>に連絡をください。',
   btn:'EN'
  },
  en:{
+  sub0:'Player compatibility: BMZplayer supports all skins listed here. beatoraja supports beatoraja skins only. LR2 support depends on each skin\'s resolution (SD/HD/FHD).',
   sub1:'A collection of download links for LR2 / OpenLR2 / beatoraja / BMZplayer skins. Filter by player, resolution, and skin type, then jump straight to each skin\'s distribution page. Distribution pages that have disappeared are listed only where they could be recovered via the Internet Archive or an alternative source.',
   sub2:'Links were checked on December 19, 2026. All rights to the distributed works belong to their respective authors.',
   sub3:'If a skin link is dead, or you know of a skin that is not listed, please contact me <a href="https://x.com/himazinbm" target="_blank" rel="noopener">here</a>.',
@@ -119,7 +121,7 @@ function noteText(note){
 }
 function applyLang(){
  const t=I18N[lang];
- $('sub1').innerHTML=t.sub1;$('sub2').innerHTML=t.sub2;$('sub3').innerHTML=t.sub3;
+ $('sub0').innerHTML=t.sub0;$('sub1').innerHTML=t.sub1;$('sub2').innerHTML=t.sub2;$('sub3').innerHTML=t.sub3;
  $('langBtn').textContent=t.btn;
  document.documentElement.lang=lang;
  render();
