@@ -99,3 +99,4 @@ LITONE5(LR2) | LR2 | FHD | Select,Decide,Play,Result,Set | https://web.archive.o
 ECBE | LR2 | HD | Select | https://kaidou0912.hatenablog.com/entry/2025/08/18/082214
 Remi-S Codex | LR2+OpenLR2 | FHD | Play | https://x.com/HiLowPsi/status/2090993534908371134
 REMI-S AC | LR2 | SD | Play | https://www.nicovideo.jp/watch/sm21743910 | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
+masoshi style | LR2 | FHD | Play | https://x.com/sou_watashides/status/1751632389103870078
