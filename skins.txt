@@ -2,7 +2,7 @@ Brook | beatoraja | FHD | Select,Decide,Play,Result,Set | https://isocosa.neocit
 EC:FN | beatoraja | FHD | Select,Decide,Play,Result,Set | https://kaidou0912.hatenablog.com/entry/2024/01/28/201152
 FZ-Skin | beatoraja | FHD,HD | Select,Decide,Play,Result,Set | https://drive.google.com/drive/folders/1fiKcwXvOeCf7UvAmwoejyjbK9IIBvAV9?usp=sharing
 hij_simple | beatoraja | FHD | Select,Decide,Play,Result,Set | https://youtu.be/IX5D6dLt3cQ
-Luxe Flat | beatoraja | FHD | Select,Decide,Result,Set | https://note.com/egret_sb/n/nf49aeb476f55
+Luxe Flat | beatoraja | FHD | Select,Decide,Result,Set | https://note.com/egret_sb/n/nf49aeb476f55 | ※ver1.3.2はbeatoraja 0.9.0以降のみ対応です（2026/12/23更新）
 ModernChic | beatoraja | FHD | Select,Decide,Play,Result,Set | https://www.kasacontent.com/tag/modernchic/
 starseeker(public-beta2) | beatoraja | FHD | Select,Decide,Play,Result,Set | https://kaidou0912.hatenablog.com/entry/2025/03/01/151604
 SocialSkin | beatoraja | FHD | Select,Decide,Play,Result,Set | https://toriblog-my.sharepoint.com/:u:/g/personal/totori-tori_tori-blog_net/ETl1w7mUe69OpVQHI1YA24IBXeEukpA_MrUevsKzkl0FkQ?e=8MIsuk
