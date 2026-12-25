@@ -23,6 +23,7 @@ WFIX | beatoraja | HD | Play | https://marysiamzawka.github.io/2021/01/22/wmix-b
 WMII(Beatoraja版) | beatoraja | FHD | Play,Result | https://wispworks-web.vercel.app/
 PeacefulPlay | beatoraja | FHD | Play | https://ralba-gear.hateblo.jp/entry/PeacefulPlay
 blanket | beatoraja | FHD | Result | https://github.com/ovnz/blanket
+BniTHM | beatoraja+BMZ | FHD | Result | https://github.com/ryan2920/BniTHM/releases/tag/v.1.0.0
 MILLIONDOLLAR RESULT | beatoraja | FHD | Result | https://masaki-zakki.blog.jp/archives/7935203.html
 Project-Shoko | beatoraja | WQHD | Result,Select,Decide | https://github.com/dj-shoko/Project-Shoko
 RESULT "NOT" SIMPLE FM | beatoraja | FHD | Result | https://sz8390.hatenablog.com/entry/2020/09/14/223629
