@@ -102,3 +102,4 @@ Remi-S Codex | LR2+OpenLR2 | FHD | Play | https://x.com/HiLowPsi/status/20909935
 REMI-S AC | LR2 | SD | Play | https://www.nicovideo.jp/watch/sm21743910 | ※配布先のgetuploaderは2027年1月20日にサービス終了予定です
 masoshi style | LR2 | FHD | Play | https://x.com/sou_watashides/status/1751632389103870078 | ※1Pのみ対応です
 MIST-DX Result | LR2 | SD | Result | https://mistyblue.info/mdx_result.html
+OLDSTYLE | BMZplayer | FHD | Select,Decide,Play,Result,Set | https://note.com/noren_note/n/ncd712caee4c9 | ※ベータ版・7keyのみ
