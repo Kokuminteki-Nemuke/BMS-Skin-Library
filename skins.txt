@@ -103,3 +103,4 @@ REMI-S AC | LR2 | SD | Play | https://www.nicovideo.jp/watch/sm21743910 | ※配
 masoshi style | LR2 | FHD | Play | https://x.com/sou_watashides/status/1751632389103870078 | ※1Pのみ対応です
 MIST-DX Result | LR2 | SD | Result | https://mistyblue.info/mdx_result.html
 OLDSTYLE | BMZplayer | FHD | Select,Decide,Play,Result,Set | https://note.com/noren_note/n/ncd712caee4c9 | ※ベータ版・7keyのみ
+CLD ver.2 | BMZplayer | FHD | Select,Decide,Result,Set | https://note.com/46_bmsgaki/n/n11f8c822f984 | ※プレイ画面なし・3テーマ
